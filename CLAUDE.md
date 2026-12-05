@@ -30,6 +30,8 @@ deploy/wave2mp3.service      — systemd unit
 
 ## Commands
 
+Tests: `python -m pytest -q` (only `tests/test_hq_receipt.py`).
+
 ```bash
 # Auth (run locally, copy token.json to VPS)
 python main.py --auth-only
@@ -89,10 +91,8 @@ A finished session is one count there: `hq_receipt.receipt(...)` → `POST HQ_RE
 `RECEIPT_TOKEN`; unset → skipped; a down HQ is logged and dropped). Low disk space and a failed
 session still go to Telegram and ring. The laptop's USB "delete from the mic?" prompt is unchanged.
 
-Removed the same day: the "✅ Upload to NotebookLM" / "❌ Skip" buttons under the old
-"Session processed" message. Nothing ever answered them (`start_polling()` was never called), and
-a `getUpdates` reader on the shared bot would have stolen other services' taps. The
-`notebooklm/client.py` module is still here, unused.
+Removed 2026-10-20: the "Upload to NotebookLM" / "Skip" buttons (nothing answered them; a `getUpdates` reader would steal other services' taps on the shared bot). Do not re-add. `notebooklm/client.py` is unused. Story: docs/HISTORY.md.
+
 
 ## NotebookLM Integration
 
